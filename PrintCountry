@@ -1,0 +1,30 @@
+package practice;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class Printcountry {
+
+	public static void main(String[] args) {
+		
+          WebDriver driver=new ChromeDriver();
+          driver.get("https://practice.expandtesting.com/dropdown");
+          WebElement countryDropdown = driver.findElement(By.id("country"));
+          Select select=new Select(countryDropdown);
+          select.selectByVisibleText("India");
+          WebElement selectedOption = select.getFirstSelectedOption();
+          String selectedCountry = selectedOption.getText();
+          System.out.println("Print Selected Country " + selectedCountry);
+          select.selectByVisibleText("Canada");
+          WebElement selectedOption1 = select.getFirstSelectedOption();
+          String selectedCountry1 = selectedOption1.getText();
+          System.out.println("Print Selected Country " + selectedCountry1);
+          driver.quit();
+
+
+	}
+
+}
