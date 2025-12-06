@@ -1,0 +1,23 @@
+package practice;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Alertmessage {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver=new ChromeDriver();
+		driver.get("https://demo.automationtesting.in/Alerts.html");
+		driver.findElement(By.className("btn-danger")).click();
+	        Alert alert = driver.switchTo().alert();
+	        String alertText = alert.getText();
+	        System.out.println("Alert Text: " + alertText);	        
+	        alert.accept();	 
+	        Thread.sleep(2000);
+	        driver.quit();
+
+	}
+
+}
